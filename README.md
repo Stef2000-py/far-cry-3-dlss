@@ -2,13 +2,27 @@
 
 **Status: source-only alpha scaffold. This is not a working DLSS mod.**
 
-The project currently contains only a placeholder Windows DLL entry point. It does not hook Far Cry 3, initialize Streamline/DLSS, or upscale frames. Do not copy the build output into the game directory.
+The project contains a placeholder Windows DLL entry point and a reversible V-Sync config tweak. The DLL does not hook Far Cry 3, initialize Streamline/DLSS, or upscale frames. Do not copy the build output into the game directory.
 
 ## What this release contains
 
 - CMake/C++ project scaffold
+- A PowerShell helper to disable in-game V-Sync, with a backup and `-WhatIf` preview
 - Notes on the future rendering integration
 - No compiled mod binary and no bundled NVIDIA/Streamline SDK files
+
+## Apply the V-Sync tweak
+
+Close the game, then run in PowerShell:
+
+```powershell
+.\tools\Set-FarCry3VSync.ps1 -WhatIf
+.\tools\Set-FarCry3VSync.ps1
+```
+
+The script updates only `RenderProfile/VSync` in `GamerProfile.xml` and saves a timestamped backup beside it. To undo the change, close the game and copy that backup over `GamerProfile.xml`. If the config is in a non-default location, pass `-ConfigPath 'C:\path\to\GamerProfile.xml'`.
+
+Disabling V-Sync can cause screen tearing and does not guarantee higher FPS if the game is CPU- or engine-limited. Use the in-game graphics menu for quality settings; this helper intentionally does not write undocumented graphics or frame-cap values.
 
 GitHub's automatically generated source archives can be downloaded from the Releases page. A usable mod release will come later, after the game-specific rendering integration is implemented and tested.
 
