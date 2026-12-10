@@ -1,63 +1,28 @@
-# Official NVIDIA DLSS SDK Setup
+# Streamline SDK Setup (Not Yet Integrated)
 
-This project does not include NVIDIA's proprietary SDK headers, libraries, DLLs, or model data. DLSS SDK terms determine whether or where NVIDIA files may be redistributed.
+The project does not currently initialize Streamline or DLSS. This alpha scaffold does not consume any SDK path, and the instructions below are for keeping the SDK ready for a future integration—not for enabling DLSS today.
 
-## 1. Obtain the SDK
+## The folder shown in your screenshot
 
-Use NVIDIA's official DLSS developer resources and register for SDK access where required:
-
-- https://developer.nvidia.com/dlss
-- https://developer.nvidia.com/rtx
-
-Read the SDK license before using or distributing its files.
-
-## 2. Add SDK files locally
-
-Keep licensed SDK files outside this public repository if redistribution is not permitted, or add only redistributable files under a path ignored by Git.
-
-Recommended local layout:
+The extracted `streamline-sdk-v2.14.16` directory is the **Streamline SDK root**. Use the root folder, not its `bin` or `bin/x64` child, when a future CMake integration asks for it. For example:
 
 ```text
-third_party/nvidia_dlss/
-  include/
-  lib/
-  bin/
+C:\Program Files (x86)\Steam\steamapps\common\Far Cry 3\bin\streamline-sdk-v2.14.16
 ```
 
-Add `third_party/nvidia_dlss/` to `.gitignore` unless the license explicitly permits repository distribution.
+It is preferable to keep development SDK files outside the game installation, for example `C:\dev\streamline-sdk-v2.14.16`. The SDK is used during development; do not copy its contents into the game directory as a mod installation step.
 
-## 3. Configure CMake
+## Important for this alpha
 
-When the SDK is installed, configure a local SDK path:
+The current `CMakeLists.txt` has no `STREAMLINE_SDK_ROOT` or `NVIDIA_DLSS_SDK_ROOT` option. Passing either option to CMake now would have no effect. Do not use the older `-DNVIDIA_DLSS_SDK_ROOT=...` example or expect it to enable DLSS.
 
-```powershell
-cmake -S . -B build -A x64 `
-  -DNVIDIA_DLSS_SDK_ROOT="C:/path/to/nvidia-dlss-sdk"
-cmake --build build --config Release
-```
+Keep the SDK outside the repository or under an ignored local-only directory unless its license explicitly permits redistribution. Do not commit proprietary headers, libraries, DLLs, model data, or credentials.
 
-The CMake integration must remain disabled until SDK headers and import libraries are available.
+## What a working integration still needs
 
-## 4. Runtime requirements
+- Identify the Far Cry 3 executable architecture and graphics API/runtime behavior.
+- Connect Streamline to the game's actual D3D rendering path and establish that the required inputs are available.
+- Initialize an officially licensed and compatible DLSS feature/runtime.
+- Test installation, fallback behavior, and image quality in the game.
 
-The host machine needs:
-
-- A DLSS-capable NVIDIA GPU
-- A compatible NVIDIA driver
-- The redistributable `nvngx_dlss.dll` and model data/license files required by the SDK
-- A compatible D3D11 integration
-
-Do not commit credentials, private access tokens, or proprietary SDK access files.
-
-## 5. Game-specific integration
-
-Far Cry 3 also requires:
-
-- 32-bit or 64-bit executable identification
-- DX11 device and swap-chain capture
-- Internal render-resolution detection
-- Scene color, depth, motion-vector, exposure, and camera-jitter availability
-- HUD treatment
-- Driver/feature initialization and fallback behavior
-
-Once SDK files are available locally, the next implementation step is to replace the placeholder DLL entry point with a controlled DXGI/D3D11 hook and official SDK initialization path.
+The alpha's placeholder DLL is not a game proxy and must not be copied into the game folder. Visual Studio with C++ tools and CMake are needed to build this source scaffold; end users of a future prebuilt release should not need them merely to run the mod.

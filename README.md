@@ -1,53 +1,38 @@
 # Far Cry 3 DLSS Mod
 
-A work-in-progress DXGI/D3D11 upscaling mod project for the PC version of Far Cry 3.
+**Status: source-only alpha scaffold. This is not a working DLSS mod.**
 
-## Status
+The project currently contains only a placeholder Windows DLL entry point. It does not hook Far Cry 3, initialize Streamline/DLSS, or upscale frames. Do not copy the build output into the game directory.
 
-This repository currently provides the project scaffold. It does not contain a functioning DLSS integration yet.
+## What this release contains
 
-Far Cry 3 uses DX11, so the final mod needs to:
+- CMake/C++ project scaffold
+- Notes on the future rendering integration
+- No compiled mod binary and no bundled NVIDIA/Streamline SDK files
 
-1. Load alongside the game as a proxy or injected DLL.
-2. Capture render-target, depth, motion-vector, and HUD-resource state from Dunia 2.
-3. Render the game at a lower resolution.
-4. Submit the required inputs to NVIDIA DLSS through `nvngx.dll`.
-5. Present the upscaled result at the output resolution.
+GitHub's automatically generated source archives can be downloaded from the Releases page. A usable mod release will come later, after the game-specific rendering integration is implemented and tested.
 
-These steps require game-specific testing and an official NVIDIA DLSS SDK integration.
-
-## Requirements
+## Requirements to build this scaffold
 
 - Windows
-- Visual Studio 2022 or Build Tools with C++ workload
-- CMake
-- NVIDIA GPU supported by DLSS
-- NVIDIA Game Ready or Studio driver
-- Latest NVIDIA DLSS SDK and SDK license terms
-- A legally owned Far Cry 3 PC installation
+- Visual Studio 2022 with the **Desktop development with C++** workload, or equivalent MSVC Build Tools
+- CMake 3.21 or newer (available as a Visual Studio component or standalone)
+
+Visual Studio and CMake are needed only to build from source. They are not required to download the source archive. A future prebuilt release should not require them just to run the mod.
 
 ## Build
+
+From a Visual Studio Developer PowerShell, configure and build for x64:
 
 ```powershell
 cmake -S . -B build -A x64
 cmake --build build --config Release
 ```
 
-For the 32-bit PC executable, configure Win32 instead:
+This produces a scaffold DLL only; it is not installable or functional in Far Cry 3. Game architecture still needs to be verified before choosing x64 or Win32 for a real mod.
 
-```powershell
-cmake -S . -B build -A Win32
-cmake --build build --config Release
-```
+## SDK status
+
+The Streamline SDK is not currently connected to this CMake project. Supplying an SDK path does not change this alpha build. See [`docs/OFFICIAL_SDK_SETUP.md`](docs/OFFICIAL_SDK_SETUP.md) for what the supplied Streamline folder is and how to keep it local.
 
 Do not distribute proprietary NVIDIA SDK headers, binaries, or model data unless their licenses permit it.
-
-## Project layout
-
-- `src/` - DLL entry point and future DX11 hooks
-- `docs/` - integration notes and compatibility information
-- `tests/` - future headless/configuration tests
-
-## Safety
-
-Back up the game directory before testing. The project should remain isolated from game files and Ubisoft Connect data.
