@@ -6,3 +6,4 @@ out/
 *.opensdf
 *.sdf
 *.vcxproj.user
+third_party/nvidia_dlss/
